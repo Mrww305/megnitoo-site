@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Megnitoo &mdash; an AI, machine learning and DevOps incubator training underprivileged youth in Pakistan." />
+    <link rel="icon" href="data:," />
+    <title>Megnitoo &mdash; Tracks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+    
+    <nav class="rail" aria-label="Site navigation">
+      <span>Navigate</span>
+      <a href="index.html">Home</a>
+      <a href="tracks.html">Tracks</a>
+      <a href="ml-lab.html">ML lab</a>
+      <a href="pipeline.html">Pipeline</a>
+      <a href="prompt-lab.html">Prompt lab</a>
+      <a href="journey.html">Journey</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+
+      <!-- ================= TRACKS ================= -->
+      <section class="section" id="tracks">
+        <div class="section-head reveal">
+          <span class="kicker">Five tracks, one ladder</span>
+          <h2>Pick a direction. We will meet you at zero.</h2>
+          <p>No laptop full of certificates required, no English-medium gatekeeping. Each track starts from first principles and ends with something you built, shipped and can show an employer.</p>
+        </div>
+
+        <div class="tracks rise" id="tracksWrap">
+          <div class="track-tabs" role="tablist" aria-label="Learning tracks">
+            <button class="track-tab" role="tab" id="tab-genai" aria-selected="true" aria-controls="trackStage" data-track="0">
+              <span class="num">01</span><span class="name">Generative AI</span><span class="bar" aria-hidden="true"></span>
+            </button>
+            <button class="track-tab" role="tab" id="tab-prompt" aria-selected="false" aria-controls="trackStage" data-track="1" tabindex="-1">
+              <span class="num">02</span><span class="name">Prompt Engineering</span><span class="bar" aria-hidden="true"></span>
+            </button>
+            <button class="track-tab" role="tab" id="tab-ml" aria-selected="false" aria-controls="trackStage" data-track="2" tabindex="-1">
+              <span class="num">03</span><span class="name">Machine Learning</span><span class="bar" aria-hidden="true"></span>
+            </button>
+            <button class="track-tab" role="tab" id="tab-devops" aria-selected="false" aria-controls="trackStage" data-track="3" tabindex="-1">
+              <span class="num">04</span><span class="name">DevOps</span><span class="bar" aria-hidden="true"></span>
+            </button>
+            <button class="track-tab" role="tab" id="tab-uiux" aria-selected="false" aria-controls="trackStage" data-track="4" tabindex="-1">
+              <span class="num">05</span><span class="name">UI / UX Design</span><span class="bar" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="panel track-stage" id="trackStage" role="tabpanel" aria-labelledby="tab-genai">
+            <div class="track-ghost" id="trackGhost" aria-hidden="true">01</div>
+            <div class="track-body" id="trackBody">
+              <span class="track-tag" id="trackTag"></span>
+              <h3 id="trackTitle"></h3>
+              <p id="trackDesc"></p>
+              <ul class="chips" id="trackChips"></ul>
+            </div>
+            <div class="track-meter">
+              <div class="row"><span>Hands-on share of the track</span><b id="trackMeterVal"></b></div>
+              <div class="meter"><i id="trackMeter"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<footer>
+  <span><strong style="color:var(--text);font-family:var(--font-display)">Megnitoo</strong> &mdash; AI, machine learning &amp; DevOps incubator for underprivileged youth in Pakistan.</span>
+  <span class="mono">
+    <a href="index.html">Home</a> &middot;
+    <a href="tracks.html">Tracks</a> &middot;
+    <a href="ml-lab.html">ML lab</a> &middot;
+    <a href="pipeline.html">Pipeline</a> &middot;
+    <a href="prompt-lab.html">Prompt lab</a> &middot;
+    <a href="journey.html">Journey</a> &middot;
+    <a href="faq.html">FAQ</a> &middot;
+    <a href="https://megnitoo.com/" target="_blank" rel="noopener">megnitoo.com</a> &middot;
+    <a href="tel:+923119999978">0311 9999978</a>
+  </span>
+</footer>

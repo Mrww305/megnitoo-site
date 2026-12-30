@@ -1,0 +1,42 @@
+      <!-- ================= TRACKS ================= -->
+      <section class="section" id="tracks">
+        <div class="section-head reveal">
+          <span class="kicker">Five tracks, one ladder</span>
+          <h2>Pick a direction. We will meet you at zero.</h2>
+          <p>No laptop full of certificates required, no English-medium gatekeeping. Each track starts from first principles and ends with something you built, shipped and can show an employer.</p>
+        </div>
+
+        <div class="tracks rise" id="tracksWrap">
+          <div class="track-tabs" role="tablist" aria-label="Learning tracks">
+            <button class="track-tab" role="tab" id="tab-genai" aria-selected="true" aria-controls="trackStage" data-track="0">
+              <span class="num">01</span><span class="name">Generative AI</span><span class="bar" aria-hidden="true"></span>
+            </button>
+            <button class="track-tab" role="tab" id="tab-prompt" aria-selected="false" aria-controls="trackStage" data-track="1" tabindex="-1">
+              <span class="num">02</span><span class="name">Prompt Engineering</span><span class="bar" aria-hidden="true"></span>
+            </button>
+            <button class="track-tab" role="tab" id="tab-ml" aria-selected="false" aria-controls="trackStage" data-track="2" tabindex="-1">
+              <span class="num">03</span><span class="name">Machine Learning</span><span class="bar" aria-hidden="true"></span>
+            </button>
+            <button class="track-tab" role="tab" id="tab-devops" aria-selected="false" aria-controls="trackStage" data-track="3" tabindex="-1">
+              <span class="num">04</span><span class="name">DevOps</span><span class="bar" aria-hidden="true"></span>
+            </button>
+            <button class="track-tab" role="tab" id="tab-uiux" aria-selected="false" aria-controls="trackStage" data-track="4" tabindex="-1">
+              <span class="num">05</span><span class="name">UI / UX Design</span><span class="bar" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="panel track-stage" id="trackStage" role="tabpanel" aria-labelledby="tab-genai">
+            <div class="track-ghost" id="trackGhost" aria-hidden="true">01</div>
+            <div class="track-body" id="trackBody">
+              <span class="track-tag" id="trackTag"></span>
+              <h3 id="trackTitle"></h3>
+              <p id="trackDesc"></p>
+              <ul class="chips" id="trackChips"></ul>
+            </div>
+            <div class="track-meter">
+              <div class="row"><span>Hands-on share of the track</span><b id="trackMeterVal"></b></div>
+              <div class="meter"><i id="trackMeter"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>

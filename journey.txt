@@ -1,0 +1,48 @@
+      <!-- ================= JOURNEY ================= -->
+      <section class="section" id="journey">
+        <div class="section-head reveal">
+          <span class="kicker">The Megnitoo journey</span>
+          <h2>From first login to first income.</h2>
+          <p>Training is only the middle of the story. The incubator exists so a skill becomes a portfolio, a portfolio becomes work, and work becomes a way out.</p>
+        </div>
+
+        <div class="counters reveal" id="counters">
+          <div class="counter">
+            <div class="big"><span data-count="5">5</span></div>
+            <p>learning tracks — GenAI, prompting, ML, DevOps, UI/UX</p>
+          </div>
+          <div class="counter">
+            <div class="big"><span data-count="1000">1,000</span><span class="unit"> PKR</span></div>
+            <p>maximum listed price — many seats are simply free</p>
+          </div>
+          <div class="counter">
+            <div class="big"><span data-count="3">3</span></div>
+            <p>playable labs on this page alone — proof over promises</p>
+          </div>
+          <div class="counter">
+            <div class="big"><span data-count="1">1</span></div>
+            <p>goal: a generation of Pakistani builders the world cannot ignore</p>
+          </div>
+        </div>
+
+        <div class="journey">
+          <article class="panel journey-card reveal" style="--d:.05s">
+            <div class="orb" aria-hidden="true">1</div>
+            <h3>Learn by touching</h3>
+            <p>Concepts arrive as things you can break: a learning rate you can push too far, a pipeline you can sabotage, a prompt you can sharpen.</p>
+            <span class="mono">weeks 1–6 · foundations</span>
+          </article>
+          <article class="panel journey-card reveal" style="--d:.15s">
+            <div class="orb" aria-hidden="true">2</div>
+            <h3>Build in public</h3>
+            <p>Every track ends in a shipped artifact — a deployed app, a trained model, a designed product — reviewed by mentors and shown to the world.</p>
+            <span class="mono">weeks 7–12 · portfolio</span>
+          </article>
+          <article class="panel journey-card reveal" style="--d:.25s">
+            <div class="orb" aria-hidden="true">3</div>
+            <h3>Launch from anywhere</h3>
+            <p>Freelance gigs, remote roles, or your own small product. The incubator helps with the first client, the first contract, the first invoice.</p>
+            <span class="mono">month 4+ · income</span>
+          </article>
+        </div>
+      </section>

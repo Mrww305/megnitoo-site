@@ -1,0 +1,36 @@
+      <!-- ================= PIPELINE ================= -->
+      <section class="section" id="pipeline">
+        <div class="section-head reveal">
+          <span class="kicker">Lab 02 · DevOps</span>
+          <h2>Ship it like a team of one hundred.</h2>
+          <p>A CI/CD pipeline is a robot that tests, builds and deploys your code the same way every time. Run this one — then break a test on purpose and watch it refuse to ship broken code.</p>
+        </div>
+
+        <div class="panel lab rise">
+          <div class="pipe-controls">
+            <button class="btn-lab magnetic" id="pipeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <span id="pipeBtnLabel">Run the pipeline</span>
+            </button>
+            <button class="btn-quiet" id="breakBtn" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+              Inject a failing test
+            </button>
+            <span class="note" id="pipeNote">branch: main · trigger: push</span>
+          </div>
+
+          <div class="pipe-stages" id="pipeStages" aria-label="Pipeline stages">
+            <div class="pipe-track" aria-hidden="true"><i id="pipeProgress"></i></div>
+          </div>
+
+          <div class="log-window">
+            <div class="log-head">
+              <i></i><i></i><i></i>
+              <span class="title">megnitoo-ci — pipeline log</span>
+              <span class="timer" id="pipeTimer">00:00.0</span>
+            </div>
+            <div class="log-body" id="pipeLog" aria-live="polite"><span class="dim">Waiting for a push… press “Run the pipeline”.</span></div>
+          </div>
+          <p class="status-line" id="pipeStatus" aria-live="polite"></p>
+        </div>
+      </section>

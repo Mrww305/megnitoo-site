@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Megnitoo &mdash; an AI, machine learning and DevOps incubator training underprivileged youth in Pakistan." />
+    <link rel="icon" href="data:," />
+    <title>Megnitoo &mdash; Prompt Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+    
+    <nav class="rail" aria-label="Site navigation">
+      <span>Navigate</span>
+      <a href="index.html">Home</a>
+      <a href="tracks.html">Tracks</a>
+      <a href="ml-lab.html">ML lab</a>
+      <a href="pipeline.html">Pipeline</a>
+      <a href="prompt-lab.html">Prompt lab</a>
+      <a href="journey.html">Journey</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+
+      <!-- ================= PROMPT LAB ================= -->
+      <section class="section" id="prompt-lab">
+        <div class="section-head reveal">
+          <span class="kicker">Lab 03 · Prompt engineering</span>
+          <h2>A vague prompt is a vague employee.</h2>
+          <p>Models do exactly what you describe — no more, no less. Add an audience, a format and some detail, and watch the same request turn from mush into something you could actually use.</p>
+        </div>
+
+        <div class="panel lab rise">
+          <div class="lab-grid">
+            <div>
+              <div class="control">
+                <label for="taskSelect">The task</label>
+                <select id="taskSelect">
+                  <option value="study">Study plan for learning Python</option>
+                  <option value="business">Pitch for a chai stall going online</option>
+                  <option value="cv">CV summary from my experience</option>
+                  <option value="lesson">Explain how the internet works</option>
+                </select>
+              </div>
+              <div class="control">
+                <span class="control-label" id="audLabel">Audience</span>
+                <div class="seg" role="group" aria-labelledby="audLabel" id="audSeg">
+                  <button type="button" data-aud="none" aria-pressed="true">Not specified</button>
+                  <button type="button" data-aud="beginner" aria-pressed="false">Absolute beginner</button>
+                  <button type="button" data-aud="employer" aria-pressed="false">An employer</button>
+                  <button type="button" data-aud="kid" aria-pressed="false">A 12-year-old</button>
+                </div>
+              </div>
+              <div class="control">
+                <span class="control-label" id="fmtLabel">Output format</span>
+                <div class="seg" role="group" aria-labelledby="fmtLabel" id="fmtSeg">
+                  <button type="button" data-fmt="none" aria-pressed="true">Whatever</button>
+                  <button type="button" data-fmt="steps" aria-pressed="false">Numbered steps</button>
+                  <button type="button" data-fmt="table" aria-pressed="false">Table</button>
+                  <button type="button" data-fmt="short" aria-pressed="false">Under 60 words</button>
+                </div>
+              </div>
+              <div class="control">
+                <label for="detailRange">Detail &amp; constraints <output id="detailOut">20%</output></label>
+                <input type="range" id="detailRange" min="0" max="100" value="20" />
+                <p class="hint">Deadlines, budget, tone, examples — the boring specifics that make output usable.</p>
+              </div>
+              <div class="lab-actions">
+                <button class="btn-lab magnetic" id="genBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+                  Generate
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="prompt-preview">
+                <span class="tag">Your prompt</span>
+                <span id="promptText"></span>
+              </div>
+              <div class="quality">
+                <div class="row"><span>Prompt strength</span><b id="qualityVal">—</b></div>
+                <div class="meter"><i id="qualityBar"></i></div>
+              </div>
+              <div class="log-window output-window">
+                <div class="log-head">
+                  <i></i><i></i><i></i>
+                  <span class="title">model output · local simulation, no model called</span>
+                </div>
+                <div class="output-body" id="outputBody" aria-live="polite"><span class="placeholder">// press Generate and compare a weak prompt with a strong one</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<footer>
+  <span><strong style="color:var(--text);font-family:var(--font-display)">Megnitoo</strong> &mdash; AI, machine learning &amp; DevOps incubator for underprivileged youth in Pakistan.</span>
+  <span class="mono">
+    <a href="index.html">Home</a> &middot;
+    <a href="tracks.html">Tracks</a> &middot;
+    <a href="ml-lab.html">ML lab</a> &middot;
+    <a href="pipeline.html">Pipeline</a> &middot;
+    <a href="prompt-lab.html">Prompt lab</a> &middot;
+    <a href="journey.html">Journey</a> &middot;
+    <a href="faq.html">FAQ</a> &middot;
+    <a href="https://megnitoo.com/" target="_blank" rel="noopener">megnitoo.com</a> &middot;
+    <a href="tel:+923119999978">0311 9999978</a>
+  </span>
+</footer>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Megnitoo &mdash; an AI, machine learning and DevOps incubator training underprivileged youth in Pakistan." />
+    <link rel="icon" href="data:," />
+    <title>Megnitoo &mdash; ML Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+    
+    <nav class="rail" aria-label="Site navigation">
+      <span>Navigate</span>
+      <a href="index.html">Home</a>
+      <a href="tracks.html">Tracks</a>
+      <a href="ml-lab.html">ML lab</a>
+      <a href="pipeline.html">Pipeline</a>
+      <a href="prompt-lab.html">Prompt lab</a>
+      <a href="journey.html">Journey</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+
+      <!-- ================= ML LAB ================= -->
+      <section class="section" id="ml-lab">
+        <div class="section-head reveal">
+          <span class="kicker">Lab 01 · Machine learning</span>
+          <h2>Why does the model learn — or explode?</h2>
+          <p>One hidden number decides almost everything in training: the <strong style="color:var(--text)">learning rate</strong>. Too small and the model crawls. Too big and it overshoots into chaos. Drag it, press train, and watch the loss curve confess.</p>
+        </div>
+
+        <div class="panel lab rise">
+          <div class="lab-grid">
+            <div>
+              <div class="control">
+                <label for="lrRange">Learning rate <output id="lrOut">0.078</output></label>
+                <input type="range" id="lrRange" min="0" max="100" value="68" aria-describedby="lrHint" />
+                <p class="hint" id="lrHint">The step size of every update. The sweet spot for this network sits near 0.05–0.12.</p>
+              </div>
+              <div class="control">
+                <label for="epochRange">Epochs <output id="epochOut">60</output></label>
+                <input type="range" id="epochRange" min="10" max="140" value="60" step="5" />
+                <p class="hint">Full passes over the training data. More is not always better.</p>
+              </div>
+              <div class="lab-actions">
+                <button class="btn-lab magnetic" id="trainBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+                  Train the network
+                </button>
+                <button class="btn-quiet" id="mlReset">Reset</button>
+              </div>
+              <div class="readouts">
+                <div class="readout"><div class="k">Epoch</div><div class="v" id="roEpoch">0</div></div>
+                <div class="readout"><div class="k">Loss</div><div class="v" id="roLoss">2.30</div></div>
+                <div class="readout"><div class="k">Accuracy</div><div class="v" id="roAcc">—</div></div>
+              </div>
+              <p class="status-line" id="mlStatus" aria-live="polite">Drag the learning rate — the dashed curve previews the outcome before you train.</p>
+            </div>
+
+            <div class="ml-stage">
+              <canvas id="mlCanvas" width="880" height="550" role="img" aria-label="Animated neural network with four layers beside a loss curve that falls as training progresses"></canvas>
+              <div class="ml-legend">
+                <span><i style="background:var(--cyan)"></i>training loss</span>
+                <span><i style="background:repeating-linear-gradient(90deg,var(--amber) 0 6px,transparent 6px 11px)"></i>predicted outcome</span>
+                <span>signals pulse through the network as it learns</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-123">
+          <div class="step-mini reveal" style="--d:.05s">
+            <span class="n">01 · Ask</span>
+            <h3>What is the step size doing?</h3>
+            <p>Every update nudges the weights downhill. The learning rate is how big that nudge is.</p>
+          </div>
+          <div class="step-mini reveal" style="--d:.15s">
+            <span class="n">02 · Break it</span>
+            <h3>Push past 0.25 and train</h3>
+            <p>The loss stops falling and starts bouncing — the model is jumping clean over the valley floor.</p>
+          </div>
+          <div class="step-mini reveal" style="--d:.25s">
+            <span class="n">03 · Understand</span>
+            <h3>That is gradient descent</h3>
+            <p>The same rule, scaled up, trains the largest models on Earth. You just tuned it by hand.</p>
+          </div>
+        </div>
+      </section>
+
+<footer>
+  <span><strong style="color:var(--text);font-family:var(--font-display)">Megnitoo</strong> &mdash; AI, machine learning &amp; DevOps incubator for underprivileged youth in Pakistan.</span>
+  <span class="mono">
+    <a href="index.html">Home</a> &middot;
+    <a href="tracks.html">Tracks</a> &middot;
+    <a href="ml-lab.html">ML lab</a> &middot;
+    <a href="pipeline.html">Pipeline</a> &middot;
+    <a href="prompt-lab.html">Prompt lab</a> &middot;
+    <a href="journey.html">Journey</a> &middot;
+    <a href="faq.html">FAQ</a> &middot;
+    <a href="https://megnitoo.com/" target="_blank" rel="noopener">megnitoo.com</a> &middot;
+    <a href="tel:+923119999978">0311 9999978</a>
+  </span>
+</footer>

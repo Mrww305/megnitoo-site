@@ -1,0 +1,12 @@
+    <div id="progress" aria-hidden="true"></div>
+
+    <nav class="rail" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#start" data-rail="start">Start</a>
+      <a href="#tracks" data-rail="tracks">Tracks</a>
+      <a href="#ml-lab" data-rail="ml-lab">ML lab</a>
+      <a href="#pipeline" data-rail="pipeline">Pipeline</a>
+      <a href="#prompt-lab" data-rail="prompt-lab">Prompt lab</a>
+      <a href="#journey" data-rail="journey">Journey</a>
+    </nav>
+

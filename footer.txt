@@ -1,0 +1,9 @@
+    <footer>
+      <span><strong style="color:var(--text);font-family:var(--font-display)">Megnitoo</strong> — AI, machine learning &amp; DevOps incubator for underprivileged youth in Pakistan.</span>
+      <span class="mono">
+        <a href="#tracks">Tracks</a> ·
+        <a href="#ml-lab">Labs</a> ·
+        <a href="https://megnitoo.com/" target="_blank" rel="noopener">megnitoo.com</a> ·
+        <a href="tel:+923119999978">0311 9999978</a>
+      </span>
+    </footer>

@@ -11,23 +11,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      /* per-page ambient canvas styles */
+      .ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -2; opacity: 0.85; }
+      .hero .ambient-canvas { display: none; }
+    </style>
   </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
     
     <nav class="rail" aria-label="Site navigation">
       <span>Navigate</span>
-      <a href="index.html">Home</a>
-      <a href="tracks.html">Tracks</a>
-      <a href="ml-lab.html">ML lab</a>
-      <a href="pipeline.html">Pipeline</a>
-      <a href="prompt-lab.html">Prompt lab</a>
-      <a href="journey.html">Journey</a>
-      <a href="faq.html">FAQ</a>
+      <a href="index.html" data-rail="start">Home</a>
+      <a href="tracks.html" data-rail="tracks">Tracks</a>
+      <a href="ml-lab.html" data-rail="ml-lab">ML lab</a>
+      <a href="pipeline.html" data-rail="pipeline">Pipeline</a>
+      <a href="prompt-lab.html" data-rail="prompt-lab">Prompt lab</a>
+      <a href="journey.html" data-rail="journey">Journey</a>
+      <a href="faq.html" data-rail="faq">FAQ</a>
     </nav>
 
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <script src="ambient.js"></script>
+
 <!-- ================= FAQ ================= -->
-<div class="section">
+<section class="section" id="faq">
   <div class="section-head reveal">
     <span class="kicker">Frequently Asked Questions</span>
     <h2>Frequently Asked Questions</h2>
@@ -37,193 +45,187 @@
   <!-- GENERAL FAQ -->
   <div class="faq-group">
     <h3>General FAQ</h3>
-    <div class="faq-item">
+    <details class="faq-item">
       <summary>Who is eligible for MegniToo educational programs?</summary>
       <p>The Foundational tier paths are completely free and targeted toward underprivileged youth, beginners, and dedicated individuals in Pakistan intending to secure computational skills in Generative AI, Machine Learning, and DevOps.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How much do MegniToo programs cost?</summary>
       <p>The Foundational tier is free. The Incubator tier is 20,000 PKR per cycle, and Specialized tier bootcamps are custom priced with flexible installment options.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>Where are the programs hosted?</summary>
       <p>The programs are hosted in Lahore, Pakistan, with a partner presence in Riyadh, Saudi Arabia, configured with power redundancies and high-speed networks for local youth cohorts.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What AI tools and technical concepts are taught?</summary>
       <p>Our curriculum covers Generative AI, LLM Prompt Engineering, Machine Learning, Deep Learning, DevOps, Cloud Engineering, AI Agents, Vector Databases, and Workflow Automation using tools like Python, Docker, Kubernetes, Figma, and AI-assisted design.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What is the application process?</summary>
       <p>Apply online at https://megnitoo.com/apply, complete the application form, and if selected, you'll be contacted for an orientation session and enrollment.</p>
-    </div>
+    </details>
   </div>
 
   <!-- GENERATIVE AI & LLM PROMPT ENGINEERING -->
   <div class="faq-group">
     <h3>Generative AI & LLM Prompt Engineering</h3>
-    <div class="faq-item">
+    <details class="faq-item">
       <summary>What is Generative AI, and how does it differ from traditional machine learning?</summary>
       <p>Generative AI creates new content (text, images, code) rather than just classifying existing data. It uses large language models (LLMs) trained on massive datasets to generate human-like responses.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What are the prerequisites for this program?</summary>
       <p>Basic computer literacy and basic programming concepts (variables, loops, functions) are sufficient. No prior AI experience required.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>Which Python libraries will I use for data handling and AI?</summary>
       <p>You'll use Pandas for data manipulation, NumPy for numerical operations, and PyTorch or TensorFlow for model building and training.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How do I build a retrieval-augmented generation (RAG) pipeline?</summary>
       <p>You'll learn to connect a language model to a vector database (e.g., Chroma or Pinecone) to retrieve relevant information from documents before generating responses.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What career paths can I pursue after completing this course?</summary>
       <p>Graduates can become AI Product Managers, Prompt Engineers, LLM Engineers, or AI Product Specialists in tech companies, startups, or consulting firms.</p>
-    </div>
+    </details>
   </div>
 
   <!-- MACHINE LEARNING & DEEP LEARNING -->
   <div class="faq-group">
     <h3>Machine Learning & Deep Learning</h3>
-    <div class="faq-item">
+    <details class="faq-item">
       <summary>What is the difference between supervised and unsupervised learning?</summary>
       <p>Supervised learning uses labeled data to train models (e.g., classification, regression), while unsupervised learning finds patterns in unlabeled data (e.g., clustering).</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>Do I need advanced math before enrolling?</summary>
       <p>Basic algebra and statistics are sufficient. We explain mathematical concepts intuitively as we progress.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What deep learning architectures are covered?</summary>
       <p>We cover Convolutional Neural Networks (CNNs), Recurrent Neural Networks (RNNs), Long Short-Term Memory (LSTM) networks, and Transformer architectures.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How do I choose the right model for a classification task?</summary>
       <p>You'll learn model selection through guided exercises, understanding data distribution, feature engineering, and model evaluation metrics.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What real-world projects will I build in this program?</summary>
       <p>You'll build a customer churn prediction model, a handwritten digit classifier, and a time series forecasting system.</p>
-    </div>
+    </details>
   </div>
 
   <!-- DEVOPS & CLOUD ENGINEERING -->
   <div class="faq-group">
     <h3>DevOps & Cloud Engineering</h3>
-    <div class="faq-item">
+    <details class="faq-item">
       <summary>What is DevOps, and why is it important for software teams?</summary>
       <p>DevOps is a set of practices that combines software development (Dev) and IT operations (Ops) to shorten the development lifecycle and provide continuous delivery with high reliability.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>Which containerization tools will I learn?</summary>
       <p>You'll learn Docker for containerization and Kubernetes for orchestrating containers at scale.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How do I set up a CI/CD pipeline with GitHub Actions?</summary>
       <p>You'll create YAML workflow files that automatically build, test, and deploy your applications on every code push.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>Which cloud platforms and IaC tools are taught?</summary>
       <p>We cover AWS, Google Cloud Platform (GCP), and Microsoft Azure, along with Terraform for infrastructure as code.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What are common tasks in Linux system administration?</summary>
       <p>You'll learn shell scripting, user management, file permissions, process monitoring, and system updates.</p>
-    </div>
+    </details>
   </div>
 
   <!-- UI/UX & PRODUCT DESIGN -->
   <div class="faq-group">
     <h3>UI/UX & Product Design</h3>
-    <div class="faq-item">
+    <details class="faq-item">
       <summary>What is the design thinking process?</summary>
       <p>It's a human-centered methodology with five stages: Empathize, Define, Ideate, Prototype, and Test, focused on understanding user needs.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>Do I need experience with design tools to join?</summary>
       <p>No prior design experience is required. We teach Figma from the basics and provide templates to get started quickly.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How do I create wireframes and prototypes?</summary>
       <p>You'll learn to create wireframes using pen-and-paper or Figma, then develop interactive prototypes with transitions and animations.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What Figma skills will I learn?</summary>
       <p>You'll master components, auto-layout, variants, design systems, and collaborative features like real-time editing and version history.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How can AI tools assist the design workflow?</summary>
       <p>AI-assisted design tools can generate UI layouts from text prompts, suggest color palettes, and help with layout consistency.</p>
-    </div>
+    </details>
   </div>
 
   <!-- AI AGENTS, VECTOR DATABASES & MULTI-AGENT SYSTEMS -->
   <div class="faq-group">
     <h3>AI Agents, Vector Databases & Multi-Agent Systems</h3>
-    <div class="faq-item">
+    <details class="faq-item">
       <summary>What is an AI agent, and how does it work?</summary>
       <p>An AI agent is an autonomous software entity that perceives its environment, makes decisions, and takes actions to achieve goals, often using LLM backends.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What are vector databases used for?</summary>
       <p>Vector databases store high-dimensional embeddings (numerical representations of text, images, or code) and enable efficient similarity search for RAG applications.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How do multi-agent systems coordinate?</summary>
       <p>Multi-agent systems use communication protocols and shared environments to coordinate actions, negotiate tasks, and achieve collective goals.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How do I use LangChain for building agents?</summary>
       <p>LangChain provides a framework to chain together LLM calls, external tools, and memory, enabling complex agent behaviors.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What is Atropos training and GRPO pipelines?</summary>
       <p>Atropos training is a reinforcement learning technique for optimizing LLM policies, and GRPO (Group Relative Policy Optimization) is a scalable variant used in advanced agent training.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What are the prerequisites for this advanced program?</summary>
       <p>You should have completed the LLM Prompt Engineering fundamentals and have strong Python proficiency.</p>
-    </div>
+    </details>
   </div>
 
   <!-- WORKFLOW AUTOMATION ENGINEERING -->
   <div class="faq-group">
     <h3>Workflow Automation Engineering</h3>
-    <div class="faq-item">
+    <details class="faq-item">
       <summary>What kinds of workflows can I automate?</summary>
       <p>You can automate repetitive tasks such as data entry, email notifications, file organization, report generation, and integration between SaaS applications.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>What API and webhook skills will I learn?</summary>
       <p>You'll learn to create RESTful APIs, handle webhooks, manage authentication, and build RESTful services with Python/Flask or Node.js.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>Which RPA tools are covered?</summary>
       <p>We cover browser automation with Selenium and Puppeteer, and workflow orchestration with Make, Zapier, and n8n.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How do Make, Zapier, and n8n differ?</summary>
       <p>Make offers visual workflow building with modular nodes; Zapier focuses on app-to-app integrations with pre-built connectors; n8n is open-source and self-hostable.</p>
-    </div>
-    <div class="faq-item">
+    </details>
+    <details class="faq-item">
       <summary>How is AI used for document processing in automation?</summary>
       <p>AI models analyze document structure (e.g., invoices, invoices) to extract key-value pairs and feed data into downstream workflows.</p>
-    </div>
+    </details>
   </div>
 
   <!-- GENERAL NOTE -->
   <div class="faq-note">
     <p><b>Note:</b> All programs are designed for underprivileged youth in Pakistan with flexible learning paths. Financial assistance is available upon request.</p>
   </div>
-</div>
 </section>
-</html>
-
-
-
-
 <footer>
   <span><strong style="color:var(--text);font-family:var(--font-display)">Megnitoo</strong> &mdash; AI, machine learning &amp; DevOps incubator for underprivileged youth in Pakistan.</span>
   <span class="mono">
@@ -238,3 +240,4 @@
     <a href="tel:+923119999978">0311 9999978</a>
   </span>
 </footer>
+</body></html>

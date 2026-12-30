@@ -12,8 +12,8 @@
             <p>learning tracks — GenAI, prompting, ML, DevOps, UI/UX</p>
           </div>
           <div class="counter">
-            <div class="big"><span data-count="1000">1,000</span><span class="unit"> PKR</span></div>
-            <p>maximum listed price — many seats are simply free</p>
+            <div class="big"><span data-count="20000">20,000</span><span class="unit"> PKR</span></div>
+            <p>maximum listed price — up to PKR 20,000 · $100 API credit voucher + daily topups</p>
           </div>
           <div class="counter">
             <div class="big"><span data-count="3">3</span></div>

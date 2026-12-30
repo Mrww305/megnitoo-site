@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 $base = "C:\Users\sajid\megnitoo-site"
 
 function New-Page {
@@ -20,20 +20,28 @@ function New-Page {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      /* per-page ambient canvas styles */
+      .ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -2; opacity: 0.85; }
+      .hero .ambient-canvas { display: none; }
+    </style>
   </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
     
     <nav class="rail" aria-label="Site navigation">
       <span>Navigate</span>
-      <a href="index.html">Home</a>
-      <a href="tracks.html">Tracks</a>
-      <a href="ml-lab.html">ML lab</a>
-      <a href="pipeline.html">Pipeline</a>
-      <a href="prompt-lab.html">Prompt lab</a>
-      <a href="journey.html">Journey</a>
-      <a href="faq.html">FAQ</a>
+      <a href="index.html" data-rail="start">Home</a>
+      <a href="tracks.html" data-rail="tracks">Tracks</a>
+      <a href="ml-lab.html" data-rail="ml-lab">ML lab</a>
+      <a href="pipeline.html" data-rail="pipeline">Pipeline</a>
+      <a href="prompt-lab.html" data-rail="prompt-lab">Prompt lab</a>
+      <a href="journey.html" data-rail="journey">Journey</a>
+      <a href="faq.html" data-rail="faq">FAQ</a>
     </nav>
+
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <script src="ambient.js"></script>
 
 "@
 
@@ -57,12 +65,13 @@ function New-Page {
 </footer>
 "@
 
-  $html = $head + "`n" + $section + "`n" + $footer + "`n" + $scriptTag
+  $html = $head + "`n" + $section + "`n" + $footer + "`n" + $scriptTag + "</body></html>"
   [System.IO.File]::WriteAllText((Join-Path $base $OutFile), $html)
   Write-Output "Created $OutFile (script=$IncludeScript)"
 }
 
-# Generate all pages - script.js included only on index.html (hero page)
+# Generate all pages - script.js only on index (hero constellation)
+# ambient.js runs on every page (shared scroll/reveal/rail + unique ambient animation)
 New-Page -Title "Home" -SectionFile "hero.txt" -OutFile "index.html" -IncludeScript $true
 New-Page -Title "Tracks" -SectionFile "tracks.txt" -OutFile "tracks.html" -IncludeScript $false
 New-Page -Title "ML Lab" -SectionFile "ml-lab.txt" -OutFile "ml-lab.html" -IncludeScript $false

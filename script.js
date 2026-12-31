@@ -151,6 +151,7 @@
           }
         }
         requestAnimationFrame(drawSky);
+        }
 
         /* ---------- hero terminal typing ---------- */
         var commands = [

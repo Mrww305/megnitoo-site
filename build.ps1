@@ -73,9 +73,9 @@ function New-Page {
 # Generate all pages - script.js only on index (hero constellation)
 # ambient.js runs on every page (shared scroll/reveal/rail + unique ambient animation)
 New-Page -Title "Home" -SectionFile "hero.txt" -OutFile "index.html" -IncludeScript $true
-New-Page -Title "Tracks" -SectionFile "tracks.txt" -OutFile "tracks.html" -IncludeScript $false
-New-Page -Title "ML Lab" -SectionFile "ml-lab.txt" -OutFile "ml-lab.html" -IncludeScript $false
-New-Page -Title "Pipeline" -SectionFile "pipeline.txt" -OutFile "pipeline.html" -IncludeScript $false
-New-Page -Title "Prompt Lab" -SectionFile "prompt-lab.txt" -OutFile "prompt-lab.html" -IncludeScript $false
-New-Page -Title "Journey" -SectionFile "journey.txt" -OutFile "journey.html" -IncludeScript $false
-New-Page -Title "FAQ" -SectionFile "faq.txt" -OutFile "faq.html" -IncludeScript $false
+New-Page -Title "Tracks" -SectionFile "tracks.txt" -OutFile "tracks.html" -IncludeScript $true
+New-Page -Title "ML Lab" -SectionFile "ml-lab.txt" -OutFile "ml-lab.html" -IncludeScript $true
+New-Page -Title "Pipeline" -SectionFile "pipeline.txt" -OutFile "pipeline.html" -IncludeScript $true
+New-Page -Title "Prompt Lab" -SectionFile "prompt-lab.txt" -OutFile "prompt-lab.html" -IncludeScript $true
+New-Page -Title "Journey" -SectionFile "journey.txt" -OutFile "journey.html" -IncludeScript $true
+New-Page -Title "FAQ" -SectionFile "faq.txt" -OutFile "faq.html" -IncludeScript $true

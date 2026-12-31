@@ -35,13 +35,16 @@
         });
 
         /* ---------- marquee ---------- */
-        var words = ["Generative AI", "Prompt Engineering", "Machine Learning", "DevOps", "UI / UX", "Built in Pakistan", "Free to PKR 1,000"];
-        var chunk = words.map(function (w) { return "<span>" + w + "<i></i></span>"; }).join("");
-        $("marqueeTrack").innerHTML = chunk + chunk;
+        if ($("marqueeTrack")) {
+          var words = ["Generative AI", "Prompt Engineering", "Machine Learning", "DevOps", "UI / UX", "Built in Pakistan", "Up to PKR 20,000"];
+          var chunk = words.map(function (w) { return "<span>" + w + "<i></i></span>"; }).join("");
+          $("marqueeTrack").innerHTML = chunk + chunk;
+        }
 
         /* ---------- hero: parallax + constellation canvas ---------- */
         var hero = document.querySelector(".hero");
         var sky = $("sky");
+        if (hero && sky) {
         var sctx = sky.getContext("2d");
         var W = 0, H = 0, nodes = [], sparks = [];
         var mouse = { x: -9999, y: -9999, active: false };
@@ -157,19 +160,21 @@
           "megnitoo earn --from anywhere"
         ];
         var typed = $("typed");
-        if (reduced) {
-          typed.textContent = commands[0];
-        } else {
-          var ci = 0, pos = 0, deleting = false;
-          (function typeLoop() {
-            var word = commands[ci];
-            pos += deleting ? -1 : 1;
-            typed.textContent = word.slice(0, pos);
-            var delay = deleting ? 26 : 52 + Math.random() * 46;
-            if (!deleting && pos === word.length) { delay = 2100; deleting = true; }
-            else if (deleting && pos === 0) { deleting = false; ci = (ci + 1) % commands.length; delay = 420; }
-            setTimeout(typeLoop, delay);
-          })();
+        if (typed) {
+          if (reduced) {
+            typed.textContent = commands[0];
+          } else {
+            var ci = 0, pos = 0, deleting = false;
+            (function typeLoop() {
+              var word = commands[ci];
+              pos += deleting ? -1 : 1;
+              typed.textContent = word.slice(0, pos);
+              var delay = deleting ? 26 : 52 + Math.random() * 46;
+              if (!deleting && pos === word.length) { delay = 2100; deleting = true; }
+              else if (deleting && pos === 0) { deleting = false; ci = (ci + 1) % commands.length; delay = 420; }
+              setTimeout(typeLoop, delay);
+            })();
+          }
         }
 
         /* ---------- magnetic buttons ---------- */
@@ -225,6 +230,7 @@
         ];
         var tabs = Array.prototype.slice.call(document.querySelectorAll(".track-tab"));
         var trackBody = $("trackBody"), trackStage = $("trackStage");
+        if (trackBody && trackStage) {
         var currentTrack = 0, trackTimer = null;
         var TAB_MS = 5200;
         document.documentElement.style.setProperty("--tab-ms", TAB_MS + "ms");
@@ -283,6 +289,7 @@
         tracksWrap.addEventListener("focusout", function () { tracksWrap.classList.remove("paused"); restartTrackTimer(); });
         renderTrack(0, false);
         restartTrackTimer();
+        }
 
         /* ---------- range fill helper ---------- */
         function paintRange(input) {
@@ -295,6 +302,7 @@
         });
 
         /* ---------- ML lab ---------- */
+        if ($("mlCanvas")) {
         var mlCanvas = $("mlCanvas"), mctx = mlCanvas.getContext("2d");
         var MW = 880, MH = 550;
         var lrRange = $("lrRange"), epochRange = $("epochRange");
@@ -540,6 +548,7 @@
             if (pulses.length) requestAnimationFrame(idle);
           })(performance.now());
         }, 2400);
+        }
 
         /* ---------- pipeline ---------- */
         var STAGES = [
@@ -550,6 +559,7 @@
           { name: "Deploy", sub: "production", icon: '<path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2M14 4c3-2 7-2 7-2s0 4-2 7l-7 7-5-5z"/><circle cx="15" cy="9" r="2"/>' },
           { name: "Monitor", sub: "health checks", icon: '<path d="M3 12h4l2.5-6 4 12L16 12h5"/>' }
         ];
+        if ($("pipeStages")) {
         var pipeStagesEl = $("pipeStages");
         STAGES.forEach(function (s, i) {
           var div = document.createElement("div");
@@ -690,6 +700,7 @@
             }
           }
         });
+        }
 
         /* ---------- prompt lab ---------- */
         var TASKS = {
@@ -746,6 +757,7 @@
           table: " Present it as a simple table.",
           short: " Keep it under 60 words."
         };
+        if ($("taskSelect")) {
         var promptState = { aud: "none", fmt: "none" };
 
         function detailClause(v) {
@@ -806,7 +818,9 @@
             if (i >= text.length) clearInterval(typingTimer);
           }, 14);
         });
+        }
 
+        if ($("counters")) {
         /* ---------- counters ---------- */
         var countersDone = false;
         var counterIO = new IntersectionObserver(function (entries) {
@@ -825,4 +839,5 @@
           });
         }, { threshold: 0.35 });
         counterIO.observe($("counters"));
+        }
       })();
